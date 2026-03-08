@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <h1><%= module.order_index %>. <%= module.title %></h1>
+  <% if (module.subtitle) { %><p class="muted"><%= module.subtitle %></p><% } %>
+  <% if (module.description) { %><p><%= module.description %></p><% } %>
+</section>
+
+<section class="stack">
+  <% if (!lessons.length) { %>
+    <article class="card">
+      <p>Deze module heeft nog geen lessen.</p>
+    </article>
+  <% } %>
+
+  <% lessons.forEach((lesson) => { %>
+    <article class="card">
+      <h2><%= lesson.order_index %>. <%= lesson.title %></h2>
+      <% if (lesson.summary) { %><p><%= lesson.summary %></p><% } %>
+      <a class="btn" href="/lessons/<%= lesson.id %>">Open les</a>
+    </article>
+  <% }) %>
+</section>
+
+<%- include('partials/footer') %>

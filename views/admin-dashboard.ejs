@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+
+<section class="page-head row">
+  <div>
+    <h1>Admin dashboard</h1>
+    <p class="muted">Beheer modules, lessen en contentbestanden.</p>
+  </div>
+  <a class="btn" href="/admin/modules/new">+ Nieuwe module</a>
+</section>
+
+<section class="stack">
+  <% modules.forEach((module) => { %>
+    <article class="card">
+      <div class="row">
+        <div>
+          <h2><%= module.order_index %>. <%= module.title %></h2>
+          <p class="small muted"><%= module.lesson_count %> les(sen) · <%= module.is_active ? 'Actief' : 'Verborgen' %></p>
+        </div>
+        <div class="row compact">
+          <a class="btn secondary" href="/admin/modules/<%= module.id %>/lessons/new">+ Les</a>
+          <a class="btn" href="/admin/modules/<%= module.id %>/edit">Bewerken</a>
+          <form method="POST" action="/admin/modules/<%= module.id %>/delete" onsubmit="return confirm('Module verwijderen?')">
+            <button class="btn danger" type="submit">Verwijderen</button>
+          </form>
+        </div>
+      </div>
+      <% if (module.description) { %><p><%= module.description %></p><% } %>
+    </article>
+  <% }) %>
+</section>
+
+<%- include('partials/footer') %>

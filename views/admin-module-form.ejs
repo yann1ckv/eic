@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<section class="page-head row">
+  <h1><%= mode === 'create' ? 'Nieuwe module' : 'Module bewerken' %></h1>
+  <a class="btn secondary" href="/admin">Terug naar admin</a>
+</section>
+
+<section class="card">
+  <form method="POST" action="<%= submitPath %>" class="form">
+    <label>Titel
+      <input type="text" name="title" required value="<%= module?.title || '' %>" />
+    </label>
+
+    <label>Subtitel
+      <input type="text" name="subtitle" value="<%= module?.subtitle || '' %>" />
+    </label>
+
+    <label>Beschrijving
+      <textarea name="description" rows="4"><%= module?.description || '' %></textarea>
+    </label>
+
+    <label>Volgorde
+      <input type="number" min="1" name="order_index" required value="<%= module?.order_index || 1 %>" />
+    </label>
+
+    <label class="checkline">
+      <input type="checkbox" name="is_active" <%= module && !module.is_active ? '' : 'checked' %> />
+      Zichtbaar voor deelnemers
+    </label>
+
+    <button type="submit"><%= mode === 'create' ? 'Module aanmaken' : 'Opslaan' %></button>
+  </form>
+</section>
+
+<% if (mode === 'edit') { %>
+  <section class="page-head row">
+    <h2>Lessen in deze module</h2>
+    <a class="btn" href="/admin/modules/<%= module.id %>/lessons/new">+ Nieuwe les</a>
+  </section>
+
+  <section class="stack">
+    <% if (!lessons || !lessons.length) { %>
+      <article class="card"><p>Nog geen lessen in deze module.</p></article>
+    <% } else { %>
+      <% lessons.forEach((lesson) => { %>
+        <article class="card row">
+          <div>
+            <h3><%= lesson.order_index %>. <%= lesson.title %></h3>
+            <% if (lesson.summary) { %><p><%= lesson.summary %></p><% } %>
+          </div>
+          <div class="row compact">
+            <a class="btn" href="/admin/lessons/<%= lesson.id %>/edit">Bewerken</a>
+            <form method="POST" action="/admin/lessons/<%= lesson.id %>/delete" onsubmit="return confirm('Les verwijderen?')">
+              <button class="btn danger" type="submit">Verwijderen</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    <% } %>
+  </section>
+<% } %>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <h1>Jouw modules</h1>
+  <p class="muted">Selecteer een module om de lessen te bekijken.</p>
+</section>
+
+<section class="grid">
+  <% modules.forEach((module) => { %>
+    <article class="card">
+      <h2><%= module.order_index %>. <%= module.title %></h2>
+      <% if (module.subtitle) { %><p class="muted"><%= module.subtitle %></p><% } %>
+      <% if (module.description) { %><p><%= module.description %></p><% } %>
+      <p class="small"><strong><%= module.lesson_count %></strong> les(sen)</p>
+      <a class="btn" href="/modules/<%= module.id %>">Open module</a>
+    </article>
+  <% }) %>
+</section>
+
+<%- include('partials/footer') %>

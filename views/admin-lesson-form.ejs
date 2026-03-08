@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<section class="page-head row">
+  <div>
+    <h1><%= mode === 'create' ? 'Nieuwe les' : 'Les bewerken' %></h1>
+    <p class="muted">Module: <%= module.title %></p>
+  </div>
+  <a class="btn secondary" href="/admin/modules/<%= module.id %>/edit">Terug naar module</a>
+</section>
+
+<section class="card">
+  <form method="POST" action="<%= submitPath %>" enctype="multipart/form-data" class="form">
+    <label>Titel
+      <input type="text" name="title" required value="<%= lesson?.title || '' %>" />
+    </label>
+
+    <label>Korte samenvatting
+      <textarea name="summary" rows="3"><%= lesson?.summary || '' %></textarea>
+    </label>
+
+    <label>Doel
+      <textarea name="goal" rows="3"><%= lesson?.goal || '' %></textarea>
+    </label>
+
+    <label>Inhoud
+      <textarea name="content" rows="6"><%= lesson?.content || '' %></textarea>
+    </label>
+
+    <label>Oefening
+      <textarea name="exercise" rows="4"><%= lesson?.exercise || '' %></textarea>
+    </label>
+
+    <label>Volgorde
+      <input type="number" min="1" name="order_index" required value="<%= lesson?.order_index || 1 %>" />
+    </label>
+
+    <label>Bestand uploaden (PDF, video, etc.)
+      <input type="file" name="asset" />
+    </label>
+
+    <% if (lesson?.asset_path) { %>
+      <p class="small">Huidige bijlage: <a href="<%= lesson.asset_path %>" target="_blank" rel="noreferrer"><%= lesson.asset_name || lesson.asset_path %></a></p>
+    <% } %>
+
+    <button type="submit"><%= mode === 'create' ? 'Les aanmaken' : 'Les opslaan' %></button>
+  </form>
+</section>
+
+<%- include('partials/footer') %>

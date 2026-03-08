@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<section class="page-head">
+  <h1><%= lesson.title %></h1>
+  <p class="muted">Module: <a href="/modules/<%= lesson.module_id %>"><%= lesson.module_title %></a></p>
+</section>
+
+<section class="card">
+  <% if (lesson.summary) { %>
+    <h3>Samenvatting</h3>
+    <p><%= lesson.summary %></p>
+  <% } %>
+
+  <% if (lesson.goal) { %>
+    <h3>Doel</h3>
+    <p><%= lesson.goal %></p>
+  <% } %>
+
+  <% if (lesson.content) { %>
+    <h3>Inhoud</h3>
+    <p><%= lesson.content %></p>
+  <% } %>
+
+  <% if (lesson.exercise) { %>
+    <h3>Oefening</h3>
+    <p><%= lesson.exercise %></p>
+  <% } %>
+
+  <% if (lesson.asset_path) { %>
+    <h3>Bijlage</h3>
+    <p><a href="<%= lesson.asset_path %>" target="_blank" rel="noreferrer"><%= lesson.asset_name || 'Open bestand' %></a></p>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

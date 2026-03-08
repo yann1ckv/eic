@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<section class="card narrow">
+  <h1>Inloggen</h1>
+  <p class="muted">Voor deelnemers en admins.</p>
+  <form method="POST" action="/login" class="form">
+    <label>E-mail
+      <input type="email" name="email" required />
+    </label>
+    <label>Wachtwoord
+      <input type="password" name="password" required />
+    </label>
+    <button type="submit">Inloggen</button>
+  </form>
+  <p>Nog geen account? <a href="/register">Registreer hier</a>.</p>
+  <p class="muted small">Standaard admin: admin@eic.local / Admin123!</p>
+</section>
+
+<%- include('partials/footer') %>
