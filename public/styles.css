@@ -1,23 +1,24 @@
 :root {
-  --bg: #f5f0e7;
-  --bg-soft: #fcfaf6;
-  --surface: rgba(255, 255, 255, 0.8);
+  --bg: #f1efe9;
+  --bg-soft: #f8f5ef;
+  --surface: #fcfaf6;
   --surface-strong: #ffffff;
-  --ink: #182742;
-  --ink-soft: #4f5d74;
-  --accent: #b89a5d;
-  --accent-deep: #987a3d;
-  --navy: #1a2f57;
-  --navy-2: #233a6a;
-  --line: rgba(24, 39, 66, 0.12);
-  --line-strong: rgba(24, 39, 66, 0.22);
+  --ink: #1d2f57;
+  --ink-soft: #586782;
+  --accent: #bc9c5c;
+  --accent-deep: #9f7e3f;
+  --navy: #1b2d59;
+  --navy-2: #243869;
+  --silver: #c9d2df;
+  --line: rgba(29, 47, 87, 0.14);
+  --line-strong: rgba(29, 47, 87, 0.28);
   --success-bg: #e9f5ee;
   --success-line: #b6d7bf;
   --error-bg: #fceceb;
   --error-line: #edc1bc;
-  --shadow: 0 24px 70px rgba(19, 34, 61, 0.1);
-  --radius: 24px;
-  --radius-sm: 16px;
+  --shadow: 0 18px 40px rgba(18, 30, 57, 0.08);
+  --radius: 22px;
+  --radius-sm: 14px;
   --max-width: 1200px;
 }
 
@@ -34,9 +35,8 @@ body {
   color: var(--ink);
   font-family: "Avenir Next", "Helvetica Neue", "Segoe UI", sans-serif;
   background:
-    radial-gradient(circle at top left, rgba(184, 154, 93, 0.18), transparent 30%),
-    radial-gradient(circle at top right, rgba(35, 58, 106, 0.18), transparent 34%),
-    linear-gradient(180deg, #f8f3ea 0%, #f2eee5 42%, #f8f6f1 100%);
+    radial-gradient(circle at top left, rgba(188, 156, 92, 0.12), transparent 28%),
+    linear-gradient(180deg, #f4f2ec 0%, #efece5 48%, #f8f6f1 100%);
 }
 
 a {
@@ -74,11 +74,10 @@ button {
   width: min(calc(100% - 32px), var(--max-width));
   margin: 18px auto 0;
   padding: 16px 20px;
-  background: rgba(255, 252, 246, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(18px);
-  border-radius: 999px;
-  box-shadow: 0 18px 40px rgba(24, 39, 66, 0.08);
+  background: rgba(251, 249, 243, 0.96);
+  border: 1px solid rgba(188, 156, 92, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(24, 39, 66, 0.06);
 }
 
 .brand {
@@ -101,16 +100,17 @@ button {
 }
 
 .brand-copy strong {
-  font-size: 0.9rem;
-  letter-spacing: 0.24em;
+  font-size: 0.76rem;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--accent-deep);
+  color: var(--accent);
 }
 
 .brand-copy span:last-child {
   font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  font-size: 1rem;
+  font-size: 1.02rem;
   line-height: 1.1;
+  color: var(--navy);
 }
 
 .nav {
@@ -126,14 +126,16 @@ button {
   padding: 0.7rem 1rem;
   border-radius: 999px;
   color: var(--ink-soft);
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav > a:hover,
 .link-btn:hover,
 .nav > a.is-active {
-  color: var(--ink);
-  background: rgba(24, 39, 66, 0.06);
+  color: var(--navy);
+  background: rgba(188, 156, 92, 0.1);
+  border-color: rgba(188, 156, 92, 0.18);
 }
 
 .container {
@@ -175,33 +177,63 @@ button {
 .module-preview,
 .card {
   background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgba(188, 156, 92, 0.16);
   box-shadow: var(--shadow);
   border-radius: var(--radius);
 }
 
 .hero-copy {
-  padding: 40px;
+  padding: 44px;
   position: relative;
   overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(252, 250, 246, 0.96)),
+    var(--surface);
+}
+
+.hero-copy::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 30px;
+  bottom: 30px;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent) 0%, rgba(188, 156, 92, 0.25) 100%);
 }
 
 .hero-copy::after {
   content: "";
   position: absolute;
-  inset: auto -120px -120px auto;
-  width: 260px;
-  height: 260px;
-  background: radial-gradient(circle, rgba(184, 154, 93, 0.35) 0%, transparent 70%);
+  right: 0;
+  top: 0;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle at top right, rgba(201, 210, 223, 0.55), transparent 72%);
   pointer-events: none;
 }
 
 .hero-panel,
 .auth-aside {
   padding: 32px;
-  background: linear-gradient(180deg, rgba(26, 47, 87, 0.96), rgba(24, 39, 66, 0.92));
+  background:
+    linear-gradient(180deg, rgba(27, 45, 89, 0.98), rgba(23, 38, 76, 0.98)),
+    var(--navy);
   color: #f6f1e8;
+  border: 1px solid rgba(188, 156, 92, 0.28);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-panel::after,
+.auth-aside::after {
+  content: "";
+  position: absolute;
+  inset: auto -40px -60px auto;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(188, 156, 92, 0.22), transparent 70%);
 }
 
 .hero-panel p,
@@ -223,7 +255,7 @@ button {
 
 .eyebrow {
   margin: 0 0 14px;
-  color: var(--accent-deep);
+  color: var(--accent);
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -297,9 +329,10 @@ p {
   gap: 6px;
   padding: 16px 18px;
   min-width: 160px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.68);
-  border: 1px solid rgba(24, 39, 66, 0.08);
+  border-radius: 14px;
+  background: #fffefb;
+  border: 1px solid rgba(29, 47, 87, 0.12);
+  box-shadow: inset 0 3px 0 rgba(188, 156, 92, 0.28);
 }
 
 .metric strong {
@@ -323,6 +356,18 @@ p {
 .section-head {
   margin-bottom: 20px;
   max-width: 760px;
+  position: relative;
+  padding-bottom: 18px;
+}
+
+.section-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), rgba(188, 156, 92, 0));
 }
 
 .story-grid,
@@ -364,15 +409,16 @@ p {
 .module-preview,
 .module-card,
 .lesson-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pillar-card:hover,
 .module-preview:hover,
 .module-card:hover,
 .lesson-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 28px 70px rgba(19, 34, 61, 0.13);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 52px rgba(19, 34, 61, 0.1);
+  border-color: rgba(188, 156, 92, 0.28);
 }
 
 .pillar-index,
@@ -394,18 +440,21 @@ p {
 .pillar-index,
 .module-chip {
   color: var(--navy);
-  background: rgba(26, 47, 87, 0.08);
+  background: rgba(201, 210, 223, 0.36);
+  border: 1px solid rgba(29, 47, 87, 0.08);
 }
 
 .module-order {
   color: var(--accent-deep);
-  background: rgba(184, 154, 93, 0.15);
+  background: rgba(188, 156, 92, 0.16);
+  border: 1px solid rgba(188, 156, 92, 0.12);
   margin-bottom: 12px;
 }
 
 .module-count {
   color: var(--ink-soft);
-  background: rgba(24, 39, 66, 0.05);
+  background: rgba(29, 47, 87, 0.05);
+  border: 1px solid rgba(29, 47, 87, 0.08);
 }
 
 .dashboard-hero,
@@ -502,10 +551,10 @@ label {
 input,
 textarea {
   width: 100%;
-  border: 1px solid rgba(24, 39, 66, 0.12);
-  border-radius: 16px;
+  border: 1px solid rgba(29, 47, 87, 0.14);
+  border-radius: 12px;
   padding: 0.9rem 1rem;
-  background: rgba(255, 255, 255, 0.8);
+  background: #fffefb;
   color: var(--ink);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -532,7 +581,8 @@ textarea {
   border-radius: 999px;
   border: 1px solid transparent;
   font-weight: 700;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn:hover {
@@ -542,15 +592,16 @@ textarea {
 .btn-primary {
   background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
   color: #fff;
-  box-shadow: 0 18px 40px rgba(26, 47, 87, 0.18);
+  border-color: rgba(188, 156, 92, 0.18);
+  box-shadow: 0 14px 30px rgba(26, 47, 87, 0.16);
 }
 
 .btn-secondary,
 .btn-ghost,
 .btn.secondary {
-  background: rgba(255, 255, 255, 0.6);
-  color: var(--ink);
-  border-color: rgba(24, 39, 66, 0.12);
+  background: #fffefb;
+  color: var(--navy);
+  border-color: rgba(188, 156, 92, 0.22);
 }
 
 .btn.danger {
@@ -584,7 +635,7 @@ textarea {
 
 .alert {
   margin-bottom: 16px;
-  border-radius: 18px;
+  border-radius: 14px;
   padding: 16px 18px;
   border: 1px solid transparent;
 }
@@ -608,7 +659,7 @@ textarea {
   align-items: flex-end;
   gap: 16px;
   color: var(--ink-soft);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgba(188, 156, 92, 0.26);
 }
 
 .footer-copy {
