@@ -1,12 +1,20 @@
 <%- include('partials/header') %>
 
-<section class="page-head">
-  <h1><%= module.order_index %>. <%= module.title %></h1>
-  <% if (module.subtitle) { %><p class="muted"><%= module.subtitle %></p><% } %>
-  <% if (module.description) { %><p><%= module.description %></p><% } %>
+<section class="page-banner">
+  <div>
+    <p class="eyebrow">Week <%= module.order_index %></p>
+    <h1><%= module.title %></h1>
+    <% if (module.subtitle) { %>
+      <p class="muted"><%= module.subtitle %></p>
+    <% } %>
+    <% if (module.description) { %>
+      <p class="hero-text"><%= module.description %></p>
+    <% } %>
+  </div>
+  <a class="btn btn-secondary" href="/modules">Terug naar overzicht</a>
 </section>
 
-<section class="stack">
+<section class="lesson-stack">
   <% if (!lessons.length) { %>
     <article class="card">
       <p>Deze module heeft nog geen lessen.</p>
@@ -14,10 +22,15 @@
   <% } %>
 
   <% lessons.forEach((lesson) => { %>
-    <article class="card">
-      <h2><%= lesson.order_index %>. <%= lesson.title %></h2>
-      <% if (lesson.summary) { %><p><%= lesson.summary %></p><% } %>
-      <a class="btn" href="/lessons/<%= lesson.id %>">Open les</a>
+    <article class="lesson-card">
+      <div class="lesson-card-top">
+        <span class="module-chip">Les <%= lesson.order_index %></span>
+      </div>
+      <h2><%= lesson.title %></h2>
+      <% if (lesson.summary) { %>
+        <p><%= lesson.summary %></p>
+      <% } %>
+      <a class="btn btn-primary" href="/lessons/<%= lesson.id %>">Open les</a>
     </article>
   <% }) %>
 </section>

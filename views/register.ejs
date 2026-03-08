@@ -1,19 +1,35 @@
 <%- include('partials/header') %>
 
-<section class="card narrow">
-  <h1>Account aanmaken</h1>
-  <form method="POST" action="/register" class="form">
-    <label>Naam
-      <input type="text" name="name" required />
-    </label>
-    <label>E-mail
-      <input type="email" name="email" required />
-    </label>
-    <label>Wachtwoord
-      <input type="password" name="password" minlength="8" required />
-    </label>
-    <button type="submit">Maak account</button>
-  </form>
+<section class="auth-shell">
+  <div class="auth-panel">
+    <p class="eyebrow">Pilot toegang</p>
+    <h1>Maak je account aan.</h1>
+    <p class="hero-text">
+      Start met het programma, volg de modules en werk richting de eerste live cohort-ervaring.
+    </p>
+
+    <form method="POST" action="/register" class="form">
+      <label>Naam
+        <input type="text" name="name" required />
+      </label>
+      <label>E-mail
+        <input type="email" name="email" required />
+      </label>
+      <label>Wachtwoord
+        <input type="password" name="password" minlength="8" required />
+      </label>
+      <button type="submit" class="btn btn-primary">Account aanmaken</button>
+    </form>
+  </div>
+
+  <aside class="auth-aside">
+    <p class="eyebrow">Pilot 2026</p>
+    <h2>Eerst tractie. Daarna schaal.</h2>
+    <p>
+      De eerste versie van EIC is bewust compact: een sterke methode, duidelijke modules en een
+      moderne leeromgeving die klaar is voor cohort-based groei.
+    </p>
+  </aside>
 </section>
 
 <%- include('partials/footer') %>

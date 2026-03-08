@@ -75,6 +75,7 @@ app.use((req, res, next) => {
   res.locals.currentUser = req.session.user || null;
   res.locals.error = req.session.error || null;
   res.locals.success = req.session.success || null;
+  res.locals.currentPath = req.path;
   delete req.session.error;
   delete req.session.success;
   next();
@@ -92,10 +93,18 @@ async function main() {
     }
   });
 
-  app.get("/", (req, res) => {
-    if (!req.session.user) return res.redirect("/login");
-    if (req.session.user.role === "admin") return res.redirect("/admin");
-    return res.redirect("/modules");
+  app.get("/", async (req, res) => {
+    const modules = await db.all(
+      `SELECT m.*, COUNT(l.id) AS lesson_count
+       FROM modules m
+       LEFT JOIN lessons l ON l.module_id = m.id
+       WHERE m.is_active = 1
+       GROUP BY m.id
+       ORDER BY m.order_index ASC
+       LIMIT 8`
+    );
+
+    res.render("home", { title: "Sterker worden door te voelen", modules });
   });
 
   app.get("/register", (req, res) => {
@@ -172,7 +181,7 @@ async function main() {
     };
 
     req.session.success = `Welkom terug, ${user.name}.`;
-    res.redirect("/");
+    res.redirect("/modules");
   });
 
   app.post("/logout", (req, res) => {

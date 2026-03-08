@@ -1,18 +1,41 @@
 <%- include('partials/header') %>
 
-<section class="page-head">
-  <h1>Jouw modules</h1>
-  <p class="muted">Selecteer een module om de lessen te bekijken.</p>
+<section class="dashboard-hero">
+  <div>
+    <p class="eyebrow">Program dashboard</p>
+    <h1>Jouw route door The 4 Pillars of EIC</h1>
+    <p class="hero-text">
+      Werk van awareness naar connection. Elke week combineert een online les, reflectie en
+      toepassing in het echte leven.
+    </p>
+  </div>
+  <div class="dashboard-stats">
+    <div class="metric">
+      <strong><%= modules.length %></strong>
+      <span>actieve modules</span>
+    </div>
+    <div class="metric">
+      <strong>20 april 2026</strong>
+      <span>pilot startdatum</span>
+    </div>
+  </div>
 </section>
 
-<section class="grid">
+<section class="module-grid">
   <% modules.forEach((module) => { %>
-    <article class="card">
-      <h2><%= module.order_index %>. <%= module.title %></h2>
-      <% if (module.subtitle) { %><p class="muted"><%= module.subtitle %></p><% } %>
-      <% if (module.description) { %><p><%= module.description %></p><% } %>
-      <p class="small"><strong><%= module.lesson_count %></strong> les(sen)</p>
-      <a class="btn" href="/modules/<%= module.id %>">Open module</a>
+    <article class="module-card">
+      <div class="module-card-top">
+        <span class="module-chip">Week <%= module.order_index %></span>
+        <span class="module-count"><%= module.lesson_count %> les</span>
+      </div>
+      <h2><%= module.title %></h2>
+      <% if (module.subtitle) { %>
+        <p class="muted"><%= module.subtitle %></p>
+      <% } %>
+      <% if (module.description) { %>
+        <p><%= module.description %></p>
+      <% } %>
+      <a class="btn btn-primary" href="/modules/<%= module.id %>">Open module</a>
     </article>
   <% }) %>
 </section>

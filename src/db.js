@@ -60,7 +60,7 @@ async function initDb() {
   `);
 
   await seedDefaultUsers(db);
-  await seedDefaultModules(db);
+  await syncSeedModules(db);
 
   return db;
 }
@@ -78,33 +78,75 @@ async function seedDefaultUsers(db) {
   }
 }
 
-async function seedDefaultModules(db) {
-  const existing = await db.get("SELECT COUNT(*) as count FROM modules");
-  if (existing.count > 0) return;
-
+async function syncSeedModules(db) {
   for (const module of seedModules) {
-    const result = await db.run(
-      "INSERT INTO modules (title, subtitle, description, order_index, is_active) VALUES (?, ?, ?, ?, 1)",
-      module.title,
-      module.subtitle || null,
-      module.description || null,
-      module.order
-    );
+    const existingModule = await db.get("SELECT id FROM modules WHERE order_index = ?", module.order);
+    let moduleId;
+
+    if (existingModule) {
+      moduleId = existingModule.id;
+      await db.run(
+        `UPDATE modules
+         SET title = ?, subtitle = ?, description = ?, is_active = 1
+         WHERE id = ?`,
+        module.title,
+        module.subtitle || null,
+        module.description || null,
+        moduleId
+      );
+    } else {
+      const result = await db.run(
+        "INSERT INTO modules (title, subtitle, description, order_index, is_active) VALUES (?, ?, ?, ?, 1)",
+        module.title,
+        module.subtitle || null,
+        module.description || null,
+        module.order
+      );
+      moduleId = result.lastID;
+    }
 
     if (module.lesson) {
-      await db.run(
-        `INSERT INTO lessons
-         (module_id, title, summary, goal, content, exercise, order_index)
-         VALUES (?, ?, ?, ?, ?, ?, 1)`,
-        result.lastID,
-        module.lesson.title,
-        module.lesson.summary,
-        module.lesson.goal,
-        module.lesson.content,
-        module.lesson.exercise
+      const existingLesson = await db.get(
+        "SELECT id FROM lessons WHERE module_id = ? ORDER BY order_index ASC, id ASC LIMIT 1",
+        moduleId
       );
+
+      if (existingLesson) {
+        await db.run(
+          `UPDATE lessons
+           SET title = ?, summary = ?, goal = ?, content = ?, exercise = ?, order_index = 1
+           WHERE id = ?`,
+          module.lesson.title,
+          module.lesson.summary,
+          module.lesson.goal,
+          module.lesson.content,
+          module.lesson.exercise,
+          existingLesson.id
+        );
+
+        await db.run("DELETE FROM lessons WHERE module_id = ? AND id <> ?", moduleId, existingLesson.id);
+      } else {
+        await db.run(
+          `INSERT INTO lessons
+           (module_id, title, summary, goal, content, exercise, order_index)
+           VALUES (?, ?, ?, ?, ?, ?, 1)`,
+          moduleId,
+          module.lesson.title,
+          module.lesson.summary,
+          module.lesson.goal,
+          module.lesson.content,
+          module.lesson.exercise
+        );
+      }
     }
   }
+
+  await db.run(
+    `UPDATE modules
+     SET is_active = 0
+     WHERE order_index NOT IN (${seedModules.map(() => "?").join(",")})`,
+    ...seedModules.map((module) => module.order)
+  );
 }
 
 module.exports = {

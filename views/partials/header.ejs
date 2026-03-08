@@ -4,31 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title><%= title %> | EIC</title>
+    <meta
+      name="description"
+      content="Emotional Intelligence College helpt mannen emotioneel sterker worden via een laagdrempelig platform, live sessies en The 4 Pillars of EIC."
+    />
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <header class="topbar">
-      <div class="brand">Emotional Intelligence College</div>
-      <nav>
-        <% if (currentUser) { %>
-          <a href="/modules">Modules</a>
-          <% if (currentUser.role === 'admin') { %>
-            <a href="/admin">Admin</a>
-          <% } %>
-          <form method="POST" action="/logout" class="inline-form">
-            <button type="submit" class="link-btn">Uitloggen</button>
-          </form>
-        <% } else { %>
-          <a href="/login">Inloggen</a>
-          <a href="/register">Registreren</a>
-        <% } %>
-      </nav>
-    </header>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/eic-logo.svg" alt="Emotional Intelligence College" />
+          <span class="brand-copy">
+            <strong>EIC</strong>
+            <span>Emotional Intelligence College</span>
+          </span>
+        </a>
 
-    <main class="container">
-      <% if (error) { %>
-        <div class="alert error"><%= error %></div>
-      <% } %>
-      <% if (success) { %>
-        <div class="alert success"><%= success %></div>
-      <% } %>
+        <nav class="nav">
+          <a class="<%= currentPath === '/' ? 'is-active' : '' %>" href="/">Home</a>
+          <% if (currentUser) { %>
+            <a class="<%= currentPath.startsWith('/modules') || currentPath.startsWith('/lessons') ? 'is-active' : '' %>" href="/modules">Programma</a>
+            <% if (currentUser.role === 'admin') { %>
+              <a class="<%= currentPath.startsWith('/admin') ? 'is-active' : '' %>" href="/admin">Admin</a>
+            <% } %>
+            <form method="POST" action="/logout" class="inline-form">
+              <button type="submit" class="btn btn-ghost">Uitloggen</button>
+            </form>
+          <% } else { %>
+            <a class="<%= currentPath === '/login' ? 'is-active' : '' %>" href="/login">Inloggen</a>
+            <a class="btn btn-primary" href="/register">Pilot toegang</a>
+          <% } %>
+        </nav>
+      </header>
+
+      <main class="container">
+        <% if (error) { %>
+          <div class="alert error"><%= error %></div>
+        <% } %>
+        <% if (success) { %>
+          <div class="alert success"><%= success %></div>
+        <% } %>

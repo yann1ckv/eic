@@ -1,35 +1,57 @@
 <%- include('partials/header') %>
 
-<section class="page-head">
-  <h1><%= lesson.title %></h1>
-  <p class="muted">Module: <a href="/modules/<%= lesson.module_id %>"><%= lesson.module_title %></a></p>
+<section class="page-banner">
+  <div>
+    <p class="eyebrow">Les binnen <a href="/modules/<%= lesson.module_id %>"><%= lesson.module_title %></a></p>
+    <h1><%= lesson.title %></h1>
+    <% if (lesson.summary) { %>
+      <p class="hero-text"><%= lesson.summary %></p>
+    <% } %>
+  </div>
+  <a class="btn btn-secondary" href="/modules/<%= lesson.module_id %>">Terug naar module</a>
 </section>
 
-<section class="card">
-  <% if (lesson.summary) { %>
-    <h3>Samenvatting</h3>
-    <p><%= lesson.summary %></p>
-  <% } %>
+<section class="lesson-layout">
+  <article class="content-panel">
+    <% if (lesson.goal) { %>
+      <div class="content-block">
+        <p class="eyebrow">Doel</p>
+        <p><%= lesson.goal %></p>
+      </div>
+    <% } %>
 
-  <% if (lesson.goal) { %>
-    <h3>Doel</h3>
-    <p><%= lesson.goal %></p>
-  <% } %>
+    <% if (lesson.content) { %>
+      <div class="content-block">
+        <p class="eyebrow">Inhoud</p>
+        <p><%= lesson.content %></p>
+      </div>
+    <% } %>
 
-  <% if (lesson.content) { %>
-    <h3>Inhoud</h3>
-    <p><%= lesson.content %></p>
-  <% } %>
+    <% if (lesson.exercise) { %>
+      <div class="content-block">
+        <p class="eyebrow">Praktijkopdracht</p>
+        <p><%= lesson.exercise %></p>
+      </div>
+    <% } %>
+  </article>
 
-  <% if (lesson.exercise) { %>
-    <h3>Oefening</h3>
-    <p><%= lesson.exercise %></p>
-  <% } %>
+  <aside class="content-sidebar">
+    <div class="sidebar-card">
+      <p class="eyebrow">Focus</p>
+      <h3>Van inzicht naar gedrag</h3>
+      <p>
+        Bekijk de les, rond de reflectie af en neem de oefening mee naar een echt gesprek of
+        echte trigger. De live sessie is voor verdieping, niet voor de eerste kennismaking.
+      </p>
+    </div>
 
-  <% if (lesson.asset_path) { %>
-    <h3>Bijlage</h3>
-    <p><a href="<%= lesson.asset_path %>" target="_blank" rel="noreferrer"><%= lesson.asset_name || 'Open bestand' %></a></p>
-  <% } %>
+    <% if (lesson.asset_path) { %>
+      <div class="sidebar-card">
+        <p class="eyebrow">Bijlage</p>
+        <p><a href="<%= lesson.asset_path %>" target="_blank" rel="noreferrer"><%= lesson.asset_name || 'Open bestand' %></a></p>
+      </div>
+    <% } %>
+  </aside>
 </section>
 
 <%- include('partials/footer') %>

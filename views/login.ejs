@@ -1,19 +1,33 @@
 <%- include('partials/header') %>
 
-<section class="card narrow">
-  <h1>Inloggen</h1>
-  <p class="muted">Voor deelnemers en admins.</p>
-  <form method="POST" action="/login" class="form">
-    <label>E-mail
-      <input type="email" name="email" required />
-    </label>
-    <label>Wachtwoord
-      <input type="password" name="password" required />
-    </label>
-    <button type="submit">Inloggen</button>
-  </form>
-  <p>Nog geen account? <a href="/register">Registreer hier</a>.</p>
-  <p class="muted small">Standaard admin: admin@eic.local / Admin123!</p>
+<section class="auth-shell">
+  <div class="auth-panel">
+    <p class="eyebrow">Inloggen</p>
+    <h1>Welkom terug.</h1>
+    <p class="hero-text">Voor deelnemers, facilitators en admins van het EIC-programma.</p>
+
+    <form method="POST" action="/login" class="form">
+      <label>E-mail
+        <input type="email" name="email" required />
+      </label>
+      <label>Wachtwoord
+        <input type="password" name="password" required />
+      </label>
+      <button type="submit" class="btn btn-primary">Inloggen</button>
+    </form>
+
+    <p class="small">Nog geen account? <a href="/register">Vraag toegang aan</a>.</p>
+    <p class="muted small">Standaard admin: admin@eic.local / Admin123!</p>
+  </div>
+
+  <aside class="auth-aside">
+    <p class="eyebrow">Positionering</p>
+    <h2>Geen therapie. Wel training.</h2>
+    <p>
+      Emotional Intelligence College maakt emotionele ontwikkeling laagdrempelig voor mannen die
+      controle, rust en betere communicatie willen opbouwen.
+    </p>
+  </aside>
 </section>
 
 <%- include('partials/footer') %>

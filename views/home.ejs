@@ -1,0 +1,139 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Laagdrempelige emotionele training voor mannen</p>
+    <h1>Sterker worden door te voelen.</h1>
+    <p class="hero-text">
+      Emotional Intelligence College helpt mannen emoties herkennen, defensiviteit doorbreken en
+      relaties versterken zonder dat het voelt als therapie. Praktisch, helder en gebouwd voor
+      mannen die wel willen groeien, maar niet in een zweverige hoek willen belanden.
+    </p>
+
+    <div class="hero-actions">
+      <% if (currentUser) { %>
+        <a class="btn btn-primary" href="/modules">Open het programma</a>
+      <% } else { %>
+        <a class="btn btn-primary" href="/register">Vraag pilottoegang aan</a>
+        <a class="btn btn-secondary" href="/login">Ik heb al een account</a>
+      <% } %>
+    </div>
+
+    <div class="hero-proof">
+      <div class="metric">
+        <strong>20 april 2026</strong>
+        <span>Start eerste pilotgroep</span>
+      </div>
+      <div class="metric">
+        <strong>8 weken</strong>
+        <span>Hybride traject met online + live</span>
+      </div>
+      <div class="metric">
+        <strong>4 pijlers</strong>
+        <span>Awareness, Responsibility, Regulation, Connection</span>
+      </div>
+    </div>
+  </div>
+
+  <aside class="hero-panel">
+    <p class="eyebrow">Waarom dit werkt</p>
+    <h2>Niet softer. Wel stabieler.</h2>
+    <p>
+      Veel mannen zoeken pas hulp als relaties, werk of gezondheid al onder druk staan. EIC
+      positioneert emotionele groei als training in zelfcontrole, verbinding en leiderschap.
+    </p>
+
+    <ul class="feature-list">
+      <li>Laagdrempelige instap voor mannen die geen therapietaal willen</li>
+      <li>Fysieke en mentale component in één leerervaring</li>
+      <li>Praktische tools voor relaties, afwijzing, stress en communicatie</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <p class="eyebrow">Founder narrative</p>
+    <h2>Gebouwd vanuit verantwoordelijkheid, niet vanuit theorie.</h2>
+  </div>
+  <div class="story-grid">
+    <article class="story-card">
+      <p>
+        EIC is ontstaan vanuit een pijnlijk maar helder inzicht: je kunt denken dat je logisch en
+        sterk bent, terwijl je ondertussen niet voelt wat de ander ervaart. Die defensiviteit kost
+        mannen relaties, rust en verbinding.
+      </p>
+    </article>
+    <article class="story-card">
+      <p>
+        De kern van het platform is simpel: erkenning geven zonder jezelf te verliezen, verdriet
+        herkennen onder boosheid en leren luisteren zonder meteen te repareren. Dat is emotionele
+        intelligentie in actie.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <p class="eyebrow">The 4 Pillars of EIC</p>
+    <h2>De methode achter het programma.</h2>
+  </div>
+  <div class="pillars-grid">
+    <article class="pillar-card">
+      <span class="pillar-index">01</span>
+      <h3>Awareness</h3>
+      <p>Zie wat je voelt, herken je patronen en begrijp hoe onderdrukking zich in gedrag uit.</p>
+    </article>
+    <article class="pillar-card">
+      <span class="pillar-index">02</span>
+      <h3>Responsibility</h3>
+      <p>Stop met verdedigen, neem eigenaarschap over je reacties en leer erkenning geven.</p>
+    </article>
+    <article class="pillar-card">
+      <span class="pillar-index">03</span>
+      <h3>Regulation</h3>
+      <p>Train je stressrespons zodat je eerst stabiliseert en pas daarna reageert of begrenst.</p>
+    </article>
+    <article class="pillar-card">
+      <span class="pillar-index">04</span>
+      <h3>Connection</h3>
+      <p>Luister om te voelen, verwerk afwijzing volwassen en bouw sterkere relaties.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <p class="eyebrow">Programma</p>
+    <h2>Het hybride traject is gebouwd voor echte verandering.</h2>
+  </div>
+  <div class="module-preview-grid">
+    <% modules.forEach((module) => { %>
+      <article class="module-preview">
+        <p class="module-order">Week <%= module.order_index %></p>
+        <h3><%= module.title %></h3>
+        <p class="muted"><%= module.subtitle %></p>
+        <p><%= module.description %></p>
+      </article>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section cta-panel">
+  <div>
+    <p class="eyebrow">Pilot 2026</p>
+    <h2>Start klein. Test scherp. Bouw vanuit bewijs.</h2>
+    <p>
+      De eerste groep richt zich op mannen die willen groeien in emotionele communicatie,
+      zelfregulatie en relatiekracht. Eerst tractie, daarna schaal.
+    </p>
+  </div>
+  <% if (currentUser) { %>
+    <a class="btn btn-primary" href="/modules">Bekijk de modules</a>
+  <% } else { %>
+    <a class="btn btn-primary" href="/register">Word onderdeel van de eerste pilot</a>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>
