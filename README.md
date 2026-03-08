@@ -39,12 +39,12 @@ Change this immediately after first login by creating your own admin account in 
 - Returns `200 {"ok":true}` when the web process and SQLite connection are healthy.
 
 ## Homelab deployment
-This repo now includes a basic Docker + GHCR + Traefik deployment setup for an `apps` host.
+This repo now includes a basic Docker + GHCR deployment setup for an `apps` host.
 
 1. Build locally if you want to test the image:
    ```bash
    docker build -t eic-platform:local .
-   docker run --rm -p 3000:3000 eic-platform:local
+   docker run --rm -p 8989:3000 eic-platform:local
    ```
 2. Prepare server config:
    ```bash
@@ -54,8 +54,7 @@ This repo now includes a basic Docker + GHCR + Traefik deployment setup for an `
    - a real `SESSION_SECRET`
    - your admin bootstrap credentials
    - `IMAGE=ghcr.io/<owner>/<repo>:main`
-   - `APP_HOST=<public-hostname>`
-   - optionally `HOST=0.0.0.0` unless you want to bind differently
+   - `COOKIE_SECURE=false` if you are serving plain HTTP directly on Docker
 4. On your `apps` instance, place this repo or at least `compose.yaml` plus `.env` in `/opt/apps/eic-platform/`.
 5. Start or update:
    ```bash
@@ -63,10 +62,10 @@ This repo now includes a basic Docker + GHCR + Traefik deployment setup for an `
    docker compose up -d
    ```
 
-### Traefik notes
-- The compose service joins an external Docker network named `traefik`.
-- It does not publish host ports directly.
-- Uncomment the Authelia middleware label in `compose.yaml` if the app should be private.
+### Port exposure
+- The compose service publishes the app directly on host port `8989`.
+- The container still listens internally on port `3000`.
+- You should be able to reach it at `http://<server-ip>:8989`.
 
 ### Persistence
 - Container data is stored in `./storage` on the server.

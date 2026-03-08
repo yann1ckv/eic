@@ -4,6 +4,8 @@ services:
     restart: unless-stopped
     env_file:
       - .env
+    ports:
+      - "8989:3000"
     volumes:
       - ./storage:/data
     healthcheck:
@@ -18,19 +20,3 @@ services:
       timeout: 5s
       retries: 3
       start_period: 20s
-    labels:
-      - traefik.enable=true
-      - traefik.docker.network=${TRAEFIK_NETWORK}
-      - traefik.http.routers.eic-platform.rule=Host(`${APP_HOST}`)
-      - traefik.http.routers.eic-platform.entrypoints=websecure
-      - traefik.http.routers.eic-platform.tls=true
-      - traefik.http.services.eic-platform.loadbalancer.server.port=${APP_PORT}
-      # Uncomment for Authelia-protected routes.
-      # - traefik.http.routers.eic-platform.middlewares=authelia@docker
-    networks:
-      - traefik
-
-networks:
-  traefik:
-    external: true
-    name: ${TRAEFIK_NETWORK}
